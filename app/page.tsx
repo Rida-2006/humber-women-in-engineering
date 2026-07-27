@@ -1,5 +1,29 @@
 const instagramUrl = "https://www.instagram.com/humberwie/";
-const linkedinUrl = "https://www.linkedin.com/in/humberwie";
+const linkedinUrl =
+  "https://www.linkedin.com/in/humberwie/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BjFkUQRasSmWFHARZZO8aMg%3D%3D";
+
+const instagramPosts = [
+  {
+    url: "https://www.instagram.com/humberwie/p/DRcmI7pjlo_/",
+    embed: "https://www.instagram.com/humberwie/p/DRcmI7pjlo_/embed/",
+    label: "Humber WiE at the ONWiE Summit",
+  },
+  {
+    url: "https://www.instagram.com/humberwie/reel/DWZnqXnARFU/",
+    embed: "https://www.instagram.com/humberwie/reel/DWZnqXnARFU/embed/",
+    label: "Information Systems conversation",
+  },
+  {
+    url: "https://www.instagram.com/humberwie/p/DWH0IumkXEs/",
+    embed: "https://www.instagram.com/humberwie/p/DWH0IumkXEs/embed/",
+    label: "Chill and Build engineering event",
+  },
+  {
+    url: "https://www.instagram.com/humberwie/p/DWC8GkTDoe3/",
+    embed: "https://www.instagram.com/humberwie/p/DWC8GkTDoe3/embed/",
+    label: "Join the Women in Engineering team",
+  },
+];
 
 const initiatives = [
   {
@@ -63,7 +87,7 @@ export default function Home() {
     <main>
       <header className="site-header">
         <a className="brand" href="#home" aria-label="Humber Women in Engineering home">
-          <img src="/wie-mark.png" alt="" />
+          <span className="brand-logo-crop"><img src="/wie-logo-circle.png" alt="Humber Women in Engineering logo" /></span>
           <span>
             <strong>Women in Engineering</strong>
             <small>Humber Polytechnic</small>
@@ -183,25 +207,35 @@ export default function Home() {
         <p className="team-note">Executive names and portraits can be added whenever your current roster is ready.</p>
       </section>
 
-      <section className="community section" id="community">
-        <div className="community-copy">
-          <div className="section-index light">04 / COMMUNITY</div>
-          <h2>See what we’re<br /><em>building together.</em></h2>
-          <p>Workshops, conversations, collaborations, and the moments in between. Follow along for what’s happening now.</p>
-          <div className="social-actions">
-            <a href={instagramUrl} target="_blank" rel="noreferrer">Instagram <span>@humberwie ↗</span></a>
-            <a href={linkedinUrl} target="_blank" rel="noreferrer">LinkedIn <span>Connect with us ↗</span></a>
+      <section className="community" id="community">
+        <div className="instagram-heading">
+          <div>
+            <div className="section-index">04 / FROM OUR FEED</div>
+            <h2>Follow us on Instagram <a href={instagramUrl} target="_blank" rel="noreferrer">@humberwie</a></h2>
+          </div>
+          <div className="instagram-controls">
+            <span>Swipe to explore</span>
+            <a href={linkedinUrl} target="_blank" rel="noreferrer">LinkedIn ↗</a>
           </div>
         </div>
-        <div className="social-grid">
-          <a className="social-tile tile-one" href={instagramUrl} target="_blank" rel="noreferrer" aria-label="View Humber WiE mentorship posts on Instagram">
-            <span className="ig-mark">◎</span><strong>MENTORSHIP<br />THAT MOVES<br />YOU FORWARD.</strong><small>View on Instagram ↗</small>
-          </a>
-          <a className="social-tile tile-two" href={instagramUrl} target="_blank" rel="noreferrer" aria-label="View Humber WiE community posts on Instagram">
-            <span className="ig-mark">◎</span><div className="mini-gear">✦</div><strong>BUILD.<br />BELONG.<br />BECOME.</strong><small>View on Instagram ↗</small>
-          </a>
-          <a className="social-tile tile-three" href={instagramUrl} target="_blank" rel="noreferrer" aria-label="View the latest Humber WiE posts on Instagram">
-            <span className="ig-mark">◎</span><strong>YOUR IDEAS<br />DESERVE<br />ROOM.</strong><small>Latest from @humberwie ↗</small>
+        <div className="instagram-feed" aria-label="Latest Humber Women in Engineering Instagram posts">
+          {instagramPosts.map((post) => (
+            <article className="instagram-card" key={post.url}>
+              <iframe
+                src={post.embed}
+                title={post.label}
+                loading="lazy"
+                allow="encrypted-media"
+              />
+              <a href={post.url} target="_blank" rel="noreferrer" aria-label={`Open ${post.label} on Instagram`}>
+                View post on Instagram <span>↗</span>
+              </a>
+            </article>
+          ))}
+          <a className="instagram-more" href={instagramUrl} target="_blank" rel="noreferrer">
+            <span>◎</span>
+            <strong>See every<br />story, reel<br />and update.</strong>
+            <small>Visit @humberwie ↗</small>
           </a>
         </div>
       </section>
@@ -248,7 +282,7 @@ export default function Home() {
       <footer>
         <div className="footer-main">
           <div className="footer-brand">
-            <img src="/wie-mark.png" alt="" />
+            <span className="footer-logo-crop"><img src="/wie-logo-circle.png" alt="Humber Women in Engineering logo" /></span>
             <div><strong>Women in Engineering</strong><span>Humber Polytechnic</span></div>
           </div>
           <div className="footer-links">

@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { DM_Sans, Instrument_Serif } from "next/font/google";
+import { Manrope, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const sans = DM_Sans({
+const sans = Manrope({
   variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const serif = Instrument_Serif({
+const display = Space_Grotesk({
   variable: "--font-serif",
-  weight: "400",
   subsets: ["latin"],
 });
 
@@ -27,18 +26,18 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(origin),
     title,
     description,
-    icons: { icon: "/wie-mark.png" },
+    icons: { icon: "/wie-logo-circle.png" },
     openGraph: {
       title,
       description,
       type: "website",
-      images: [{ url: `${origin}/og.png`, width: 1200, height: 630, alt: title }],
+      images: [{ url: `${origin}/og-v2.png`, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [`${origin}/og.png`],
+      images: [`${origin}/og-v2.png`],
     },
   };
 }
@@ -46,7 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${sans.variable} ${serif.variable}`}>{children}</body>
+      <body className={`${sans.variable} ${display.variable}`}>{children}</body>
     </html>
   );
 }
