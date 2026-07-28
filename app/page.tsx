@@ -87,7 +87,7 @@ export default function Home() {
     <main>
       <header className="site-header">
         <a className="brand" href="#home" aria-label="Humber Women in Engineering home">
-          <span className="brand-logo-crop"><img src="/wie-logo-circle.png" alt="Humber Women in Engineering logo" /></span>
+          <span className="brand-logo-crop"><img src="wie-logo-circle.png" alt="Humber Women in Engineering logo" /></span>
           <span>
             <strong>Women in Engineering</strong>
             <small>Humber Polytechnic</small>
@@ -282,14 +282,14 @@ export default function Home() {
       <footer>
         <div className="footer-main">
           <div className="footer-brand">
-            <span className="footer-logo-crop"><img src="/wie-logo-circle.png" alt="Humber Women in Engineering logo" /></span>
+            <span className="footer-logo-crop"><img src="wie-logo-circle.png" alt="Humber Women in Engineering logo" /></span>
             <div><strong>Women in Engineering</strong><span>Humber Polytechnic</span></div>
           </div>
           <div className="footer-links">
             <div><b>Explore</b><a href="#about">About</a><a href="#initiatives">Initiatives</a><a href="#team">Our Team</a><a href="#resources">Resources</a></div>
             <div><b>Connect</b><a href={instagramUrl} target="_blank" rel="noreferrer">Instagram</a><a href={linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a><a href="mailto:humberwie@humber.ca">Email us</a></div>
           </div>
-          <img className="humber-logo" src="/humber-logo.png" alt="Humber Polytechnic" />
+          <img className="humber-logo" src="humber-logo.png" alt="Humber Polytechnic" />
         </div>
         <div className="footer-bottom">
           <span>© 2026 Humber Women in Engineering</span>
